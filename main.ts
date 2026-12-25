@@ -76,11 +76,11 @@ await runBars({
       const pos = state.positions.get(s);
       const heldVal = pos ? Number(state.value(s, pos.qty)) / 1e6 : 0;
       const delta = want - heldVal;
-      if (delta < -25 && pos && pos.qty > 0n) {
+      if (delta < -24 && pos && pos.qty > 0n) {
         const frac = Math.min(1, -delta / Math.max(heldVal, 1));
         const qty = (pos.qty * BigInt(Math.floor(frac * 1e6))) / 1000000n;
         if (qty > 0n) orders.push({ side: 'sell', symbol: s, qty, max_slippage_bps: 10000 });
-      } else if (delta > 25) {
+      } else if (delta > 24) {
         buys.push({ s, amt: delta });
       }
     }
